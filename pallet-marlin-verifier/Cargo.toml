@@ -1,0 +1,74 @@
+[package]
+name = "pallet-marlin-verifier"
+version = "0.1.0"
+authors = ["USER"]
+description = "Substrate pallet for Marlin zkSNARK verification"
+license = "MIT/Apache-2.0"
+edition = "2021"
+
+[dependencies]
+# Core dependencies only - minimal substrate simulation
+codec = { package = "parity-scale-codec", version = "3.0.0", default-features = false, features = ["derive"] }
+scale-info = { version = "2.0.0", default-features = false, features = ["derive"] }
+
+# Arkworks dependencies - using the same versions as the main marlin crate
+ark-ff = { version = "^0.3.0", default-features = false }
+ark-std = { version = "^0.3.0", default-features = false }
+ark-serialize = { version = "^0.3.0", default-features = false, features = ["derive"] }
+ark-poly = { version = "^0.3.0", default-features = false }
+ark-relations = { version = "^0.3.0", default-features = false }
+ark-poly-commit = { version = "^0.3.0", default-features = false }
+ark-bls12-381 = { version = "^0.3.0", default-features = false, features = ["curve"] }
+
+# Marlin dependency - local path
+ark-marlin = { path = "..", default-features = false }
+
+# Other dependencies
+digest = { version = "0.9", default-features = false }
+derivative = { version = "2", features = ["use_core"] }
+blake2 = { version = "0.9", default-features = false }
+
+# Optional Substrate dependencies (only when substrate feature is enabled)
+frame-support = { version = "4.0.0-dev", default-features = false, optional = true }
+frame-system = { version = "4.0.0-dev", default-features = false, optional = true }
+sp-std = { version = "8.0.0", default-features = false, optional = true }
+sp-io = { version = "23.0.0", default-features = false, optional = true }
+sp-runtime = { version = "24.0.0", default-features = false, optional = true }
+
+[dev-dependencies]
+# Only for testing
+rand = "0.8"
+
+[features]
+default = ["std"]
+std = [
+    "codec/std",
+    "scale-info/std",
+    "ark-ff/std",
+    "ark-std/std",
+    "ark-serialize/std",
+    "ark-poly/std",
+    "ark-relations/std", 
+    "ark-poly-commit/std",
+    "ark-bls12-381/std",
+    "ark-marlin/std",
+    "digest/std",
+    "blake2/std",
+]
+substrate = [
+    "frame-support",
+    "frame-system", 
+    "sp-std",
+    "sp-io",
+    "sp-runtime",
+]
+runtime-benchmarks = [
+    "substrate",
+    "frame-support/runtime-benchmarks",
+    "frame-system/runtime-benchmarks",
+]
+try-runtime = [
+    "substrate", 
+    "frame-support/try-runtime",
+    "frame-system/try-runtime",
+]

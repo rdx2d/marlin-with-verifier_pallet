@@ -1,0 +1,12 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "check-pallet-no-std",
+			"type": "shell",
+			"command": "cargo check --no-default-features",
+			"isBackground": false,
+			"group": "build"
+		}
+	]
+}
